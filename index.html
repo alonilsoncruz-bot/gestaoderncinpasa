@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoria & Qualidade · Gestão de RNC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:'Sora',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --canvas:#eef1f6;
+  --surface:#ffffff;
+  --surface-2:#f6f8fb;
+  --ink:#131b27;
+  --ink-2:#5b6675;
+  --ink-3:#8b94a3;
+  --line:#e0e6ef;
+  --line-2:#cdd6e3;
+  --blue:#1f3a5f;
+  --blue-2:#2563a8;
+  --blue-ghost:#eaf1fa;
+  --st-open:#2563a8;
+  --st-prog:#c2760a;
+  --st-sign:#7c3aed;
+  --st-valid:#1e7b4f;
+  --radius:12px;
+  --shadow:0 1px 2px rgba(19,27,39,.06), 0 8px 24px rgba(19,27,39,.05);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--canvas);
+  color:var(--ink);
+  min-height:100vh;
+}
+h1,h2,.brand .n2{font-family:var(--font-display)}
+
+.topbar{display:flex;align-items:center;gap:20px;background:var(--blue);color:#fff;padding:0 24px;height:60px}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#3f6ea5,#1f3a5f);display:grid;place-items:center;font-weight:700;font-size:15px;border:1px solid rgba(255,255,255,.25);font-family:var(--font-display)}
+.brand .n1{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b9cbe4;line-height:1}
+.brand .n2{font-weight:600;font-size:15px;line-height:1.1}
+
+.hero{max-width:1080px;margin:0 auto;padding:56px 24px 16px;text-align:center}
+.hero h1{font-size:30px;margin:0 0 10px;letter-spacing:-.01em}
+.hero p{font-size:15px;color:var(--ink-2);max-width:640px;margin:0 auto;line-height:1.55}
+
+.wrap{max-width:1080px;margin:0 auto;padding:36px 24px 60px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-direction:column;gap:12px;
+  text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(19,27,39,.08), 0 14px 32px rgba(19,27,39,.09)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tag-color,var(--blue-2))}
+.card .icon{width:40px;height:40px;border-radius:10px;background:var(--blue-ghost);color:var(--blue-2);display:grid;place-items:center;flex-shrink:0}
+.card .top{display:flex;align-items:center;gap:12px}
+.card .tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tag-color,var(--blue-2))}
+.card h2{margin:2px 0 0;font-size:17px}
+.card p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.card .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--blue-2);display:flex;align-items:center;gap:6px}
+.card .go svg{transition:transform .15s ease}
+.card:hover .go svg{transform:translateX(3px)}
+
+.flow{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 24px;margin-top:26px;
+}
+.flow h3{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.flow-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+.flow-steps .step{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;white-space:nowrap}
+.flow-steps .arrow{color:var(--ink-3)}
+
+.foot{max-width:1080px;margin:0 auto;padding:0 24px 40px;color:var(--ink-3);font-size:12.5px;text-align:center}
+.foot a{color:var(--blue-2);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark" aria-label="Ícone de auditoria">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/>
+        <path d="M7.5 12.2V9.4M10.5 12.2V7.2M13.5 12.2V10.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div><div class="n1">Auditoria &amp; Qualidade</div><div class="n2">Não Conformidade</div></div>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>Sistema de Gestão de RNC</h1>
+  <p>Protótipo do ciclo de vida completo de Relatórios de Não Conformidade — da solicitação inicial até o encerramento das ações corretivas, com SLA, evidências e indicadores gerenciais. Escolha uma tela abaixo para começar.</p>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+
+    <a class="card" href="solicitacao-rnc.html" style="--tag-color:var(--st-open)">
+      <div class="top">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 4h11l3 3v13H5V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10h6M9 13.5h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="tag">1 · Solicitação</div>
+          <h2>Abrir uma RNC</h2>
+        </div>
+      </div>
+      <p>Formulário público — qualquer colaborador registra um desvio: o que aconteceu, onde, evidências iniciais e ações imediatas.</p>
+      <div class="go">Abrir solicitação <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+
+    <a class="card" href="elaboracao-rnc-proposta_1.html" style="--tag-color:var(--st-prog)">
+      <div class="top">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20l1.2-4.2L16.5 4.5a1.7 1.7 0 0 1 2.4 0l.6.6a1.7 1.7 0 0 1 0 2.4L8.2 18.8 4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="tag">2 · Elaboração</div>
+          <h2>Formalizar a RNC</h2>
+        </div>
+      </div>
+      <p>Tela do auditor — descrição com editor de texto rico, classificação, causa raiz (ofensor), ações de mitigação e coleta de assinaturas.</p>
+      <div class="go">Ir para elaboração <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+
+    <a class="card" href="followup-rnc.html" style="--tag-color:var(--st-sign)">
+      <div class="top">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 9.5h16M8 3v3.4M16 3v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 13.2l2.1 2.1 4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="tag">3 · Follow-Up</div>
+          <h2>Quadro de Gestão</h2>
+        </div>
+      </div>
+      <p>Visão de todas as RNCs em execução, com filtros, ranking de atrasos e exportação CSV — além do acompanhamento individual de ações e evidências.</p>
+      <div class="go">Abrir quadro de follow-up <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+
+    <a class="card" href="dashboard-rnc-proposta_4.html" style="--tag-color:var(--st-valid)">
+      <div class="top">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20V10M11 20V4M18 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="tag">4 · Dashboard</div>
+          <h2>Painel Gerencial</h2>
+        </div>
+      </div>
+      <p>Indicadores gerais e por unidade: SLA por etapa, ofensores recorrentes, ações vencidas, assinaturas pendentes e rankings de desempenho.</p>
+      <div class="go">Abrir dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </a>
+
+  </div>
+
+  <div class="flow">
+    <h3>Fluxo operacional</h3>
+    <div class="flow-steps">
+      <span class="step">Solicitação</span><span class="arrow">→</span>
+      <span class="step">Em Elaboração</span><span class="arrow">→</span>
+      <span class="step">Assinatura pendente</span><span class="arrow">→</span>
+      <span class="step">Follow-Up</span><span class="arrow">→</span>
+      <span class="step">Validado / Recusado</span>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  Protótipo estático (HTML/CSS/JS, sem backend) — dados salvos via <code>localStorage</code> do navegador. Veja o <a href="../README.md">README</a> e o <a href="../RESUMO-EXECUTIVO.md">Resumo Executivo</a> para detalhes.
+</div>
+
+</body>
+</html>
